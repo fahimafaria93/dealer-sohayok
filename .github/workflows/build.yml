@@ -1,38 +1,35 @@
-name: Build Native APK
-on: [push, workflow_dispatch]
+name: Build APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version: '20'}
+        with:
+          node-version: 20
       - uses: actions/setup-java@v4
-        with: {distribution: 'temurin', java-version: '17'
-      - name: Use new app and icon
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Prepare app
         run: |
           mkdir -p www
-          cp -f index.html www/index.html
-          cp -f manifest.json www/manifest.json || true
-          cp -f sw.js www/sw.js || true
-          cp -f icon-192.png www/icon-192.png || true
-          cp -f icon-512.png www/icon-512.png || true
-      - run: npm install
-      - run: npx cap add android
-      - name: Golden icon into APK
+          cp index.html www/index.html
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "Dealer Sohayok" com.dealersohayok.app --web-dir=www
+          npx cap add android
+          npx cap sync android
+      - name: Build APK
         run: |
-          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
-            mkdir -p android/app/src/main/res/mipmap-$d
-            cp -f icon-512.png android/app/src/main/res/mipmap-$d/ic_launcher.png
-            cp -f icon-512.png android/app/src/main/res/mipmap-$d/ic_launcher_round.png
-            cp -f icon-512.png android/app/src/main/res/mipmap-$d/ic_launcher_foreground.png
-          done
-      - name: Mic permission
-        run: |
-          sed -i 's#</manifest>#<uses-permission android:name="android.permission.RECORD_AUDIO"/></manifest>#' android/app/src/main/AndroidManifest.xml
-      - run: npx cap sync android
-      - run: cd android && ./gradlew assembleDebug
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: Dealer-Sohayok-Native-APK
+          name: Dealer-Sohayok-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
