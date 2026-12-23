@@ -8,8 +8,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: '20'}
       - uses: actions/setup-java@v4
-        with: {distribution: 'temurin', java-version: '17'}
-      - run: unzip -o "*.zip"
+        with: {distribution: 'temurin', java-version: '17'
       - name: Use new app and icon
         run: |
           mkdir -p www
