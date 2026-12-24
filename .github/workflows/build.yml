@@ -19,6 +19,7 @@ jobs:
         run: |
           mkdir -p www
           cp index.html manifest.json sw.js icon-192.png icon-512.png www/
+          sed -i "s/if(due()&&navigator.onLine){/if(false){/" www/index.html
           npm install
           npx cap add android
           npx cap sync android
