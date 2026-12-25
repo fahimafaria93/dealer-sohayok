@@ -1,3 +1,5 @@
-# ডিলার সহায়ক
+# ডিলার সহায়ক বিক্রয় অ্যাপস
 
-APK: Actions > Build APK > Dealer-Sohayok-APK
+GitHub Pages: Settings > Pages > Branch: main / (root) > Save
+
+index.html = অর্জিনাল প্রিভিউ ফাইল (অপরিবর্তিত)

@@ -1,11 +1,10 @@
 {
-  "name": "ডিলার সহায়ক",
+  "name": "ডিলার সহায়ক বিক্রয় অ্যাপস",
   "short_name": "ডিলার সহায়ক",
   "start_url": "./index.html",
-  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1026",
-  "theme_color": "#0b1026",
+  "background_color": "#0a1628",
+  "theme_color": "#0a1628",
   "icons": [
     {
       "src": "icon-192.png",
