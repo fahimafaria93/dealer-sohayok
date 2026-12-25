@@ -1,11 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>ডিলার সহায়ক হিসাব</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b1026"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="icon-512.png"><style>html,body{margin:0;padding:0;width:100%;min-height:100%;}body{overflow-x:hidden;}#root{width:100%;min-height:100vh;}</style><meta name="description" content="ডিলার সহায়ক হিসাব — স্টক, অর্ডার, মেমো, বাকি ও জমা, ডি এস আর হিসাব"><script>/* DH-STORAGE-SHIM: preview iframe e localStorage bondho thakle app atke jay */
-(function(){function mem(){var d={};return{getItem:function(k){return k in d?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}
-['localStorage','sessionStorage'].forEach(function(n){try{var s=window[n];s.setItem('__dh_test','1');s.removeItem('__dh_test');}
-catch(e){try{Object.defineProperty(window,n,{value:mem(),configurable:true})}catch(_){}}});
-})();
-</script><script>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>ডিলার সহায়ক হিসাব</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0b1026"><link rel="icon" type="image/png" href="icon-192.png"><rect width='100' height='100' rx='20' fill='%230b1026'/><text x='50' y='68' font-size='52' text-anchor='middle'>🧮</text></svg>"><style>html,body{margin:0;padding:0;width:100%;min-height:100%;}body{overflow-x:hidden;}#root{width:100%;min-height:100vh;}</style><meta name="description" content="ডিলার সহায়ক হিসাব — স্টক, অর্ডার, মেমো, বাকি ও জমা, ডি এস আর হিসাব"><script>
 /* ===== ONE-PHONE-ONE-ACCOUNT (early guard, runs before React) ===== */
 (function(){
   function norm(v){ try{ var s=String(v==null?"":v); var bn={"০":"0","১":"1","২":"2","৩":"3","৪":"4","৫":"5","৬":"6","৭":"7","৮":"8","৯":"9"}; s=s.split("").map(function(c){return bn[c]||c;}).join(""); s=s.replace(/\D/g,""); if(s.indexOf("880")==0) s="0"+s.slice(3); else if(s.indexOf("88")==0&&s.length==13) s="0"+s.slice(2); if(s.length==10&&s.charAt(0)=="1") s="0"+s; return s; }catch(e){return "";} }
@@ -4448,13 +4443,13 @@ function mob(v){return String(v||'').replace(/\D/g,'').slice(-11)}
 function isSR(){var u=user();return !!(mob(u.dealerMobile||u.dealerPhone)&&mob(u.dealerMobile||u.dealerPhone)!==mob(u.mobile||u.phone))}
 function collect(){var shops={},comp={},act=0,cat={},prod={},today=new Date().toISOString().slice(0,10),mc=String(user().company||user().companyName||''),sr=isSR(),tgt=0;
 function C(c){c=c||'সব কোম্পানি';if(!comp[c])comp[c]={act:0,ov:0,cm:0,ovT:0,cmT:0,ret:0,dmg:0,ch:0,joma:0,baki:0};return comp[c]}
-objs().forEach(function(o){var js='';try{js=JSON.stringify(o).slice(0,600)}catch(e){}
+objs().forEach(function(o){var js='';try{js=JSON.stringify(o).slice(0,4000)}catch(e){}
 var c=String(o.company||o.companyName||'');if(sr&&mc&&c&&c!==mc)return;var g=C(c);
 var isActual=/actual|একচুয়াল/i.test(js),isCh=/churanto|চূড়ান্ত|finalHisab|dsrHisab/i.test(js),
 isRet=/returnSummary|ফেরত সামারি|salesReturn|ferot/i.test(js),isDmg=/damage|ডেমেজ/i.test(js),
 isBakiJoma=(o.baki!=null||o.joma!=null||o.due!=null||/baki|জমা/i.test(js));
 var b=num(o.baki||o.due||o.dueAmount||o.balance),n=o.shopName||o.shop||o.name;
-if(!sr&&isBakiJoma&&n&&b>0&&(o.mobile||o.phone||o.address||o.owner))shops[n]={name:n,owner:o.owner||o.ownerName||'',addr:o.address||'',mob:o.mobile||o.phone||'',baki:b};
+if(!sr&&isBakiJoma&&n&&b>0)shops[n]={name:n,owner:o.owner||o.ownerName||'',addr:o.address||'',mob:o.mobile||o.phone||'',baki:b};
 if(isBakiJoma){g.baki+=b;g.joma+=num(o.joma||o.jomaAmount||o.deposit)}
 var o1=num(o.over||o.overAmount||o.manualOver)+num(o.autoOver),c1=num(o.commission||o.commissionAmount||o.manualCommission)+num(o.autoCommission);
 g.ov+=o1;g.cm+=c1;if(String(o.date||o.createdAt||'').slice(0,10)===today){g.ovT+=o1;g.cmT+=c1}
@@ -4487,12 +4482,8 @@ var b=document.getElementById('dhSync');if(b)b.textContent=m}
 function pack(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
 if(k.indexOf('recs_')===0||k.indexOf('dealer')===0)d[k]=localStorage.getItem(k)}return JSON.stringify(d)}
 function unpack(s){try{var d=JSON.parse(s);Object.keys(d).forEach(function(k){localStorage.setItem(k,d[k])});return true}catch(e){return false}}
-function fsTok(){var t=localStorage.getItem('dhFbToken'),e=+localStorage.getItem('dhFbTokenExp')||0;
-if(t&&Date.now()<e)return Promise.resolve(t);
-return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=AIzaSyBxPIoLAzlvAJfV2WQOPhWWu2z_Wh4w95A',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({returnSecureToken:true})}).then(function(r){return r.json()}).then(function(j){if(j.idToken){localStorage.setItem('dhFbToken',j.idToken);localStorage.setItem('dhFbTokenExp',Date.now()+3300000);return j.idToken}return ''}).catch(function(){return ''})}
-function fs(path,method,body){return fsTok().then(function(t){var hd={'Content-Type':'application/json'};if(t)hd.Authorization='Bearer '+t;
-return fetch('https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents/'+path,
-{method:method||'GET',headers:hd,body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().then(function(j){return{ok:r.ok,status:r.status,j:j}})})})}
+function fsTok(){var t=localStorage.getItem('dhFbToken'),e=+localStorage.getItem('dhFbTokenExp')||0;if(t&&Date.now()<e)return Promise.resolve(t);return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=AIzaSyBxPIoLAzlvAJfV2WQOPhWWu2z_Wh4w95A',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({returnSecureToken:true})}).then(function(r){return r.json()}).then(function(j){if(j.idToken){localStorage.setItem('dhFbToken',j.idToken);localStorage.setItem('dhFbTokenExp',Date.now()+3300000);return j.idToken}return ''}).catch(function(){return ''})}
+function fs(path,method,body){return fsTok().then(function(t){var hd={'Content-Type':'application/json'};if(t)hd.Authorization='Bearer '+t;return fetch('https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents/'+path,{method:method||'GET',headers:hd,body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().then(function(j){return{ok:r.ok,status:r.status,j:j}})})})}
 function docData(j){return j&&j.fields&&j.fields.data&&j.fields.data.stringValue}
 window.dhSyncNow=function(){if(window.__dhSyncing)return;window.__dhSyncing=1;setTimeout(function(){window.__dhSyncing=0},15000);var u=user(),my=mob(u.mobile||u.phone),dm=mob(u.dealerMobile||u.dealerPhone);
 if(!navigator.onLine){st('☁️ নেট নেই, ডাটা ফোনে জমা আছে');return}
@@ -4512,7 +4503,7 @@ if(dm&&dm!==my){st('☁️ SR: ডিলারের ডাটা নামছ�
 }else st('☁️ সাইন ইন করলে ডিলার-SR অটো কানেকশন হবে')};
 function driveUp(silent){function go(){try{var tc=google.accounts.oauth2.initTokenClient({client_id:CID,
  scope:'https://www.googleapis.com/auth/drive.file',
- error_callback:function(){st(silent?'📁 সাপ্তাহিক অটো বেকআপের জন্য সেটিংস থেকে একবার Drive কানেক্ট করুন, তারপর প্রতি ৭ দিনে অটো হবে':'📁 Drive অনুমতি পাওয়া যায়নি')},callback:function(r){if(r.access_token)localStorage.setItem('dh_drive_connected','1');if(!r.access_token){st(silent?'📁 সাপ্তাহিক অটো বেকআপের জন্য সেটিংস থেকে একবার Drive কানেক্ট করুন':'📁 Drive অনুমতি পাওয়া যায়নি');return}
+ error_callback:function(){try{localStorage.removeItem('dh_drive_connected')}catch(e){} st(silent?'📁 সাপ্তাহিক অটো বেকআপের জন্য সেটিংস থেকে একবার Drive কানেক্ট করুন, তারপর প্রতি ৭ দিনে অটো হবে':'📁 Drive অনুমতি পাওয়া যায়নি')},callback:function(r){if(!r.access_token){st(silent?'📁 সাপ্তাহিক অটো বেকআপের জন্য সেটিংস থেকে একবার Drive কানেক্ট করুন':'📁 Drive অনুমতি পাওয়া যায়নি');return}
   st('📁 Drive-এ ব্যাকআপ উঠছে...');
   var all={};for(var i=0;i<localStorage.length;i++)all[localStorage.key(i)]=localStorage.getItem(localStorage.key(i));
   var name='DealerSohayok-backup-'+new Date().toISOString().slice(0,10)+'.json';
@@ -4521,7 +4512,7 @@ function driveUp(silent){function go(){try{var tc=google.accounts.oauth2.initTok
    +'\r\n--'+bd+'\r\nContent-Type: application/json\r\n\r\n'+JSON.stringify(all)+'\r\n--'+bd+'--';
   fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',
    {method:'POST',headers:{Authorization:'Bearer '+r.access_token,'Content-Type':'multipart/related; boundary='+bd},body:body})
-  .then(function(x){if(x.ok){localStorage.setItem('dh_last_drive_backup',Date.now());st('📁 Drive ব্যাকআপ হয়েছে ✓ '+name)}
+  .then(function(x){if(x.ok){localStorage.setItem('dh_last_drive_backup',Date.now());localStorage.setItem('dh_drive_connected','1');st('📁 Drive ব্যাকআপ হয়েছে ✓ '+name)}
    else st('📁 Drive ব্যাকআপ হয়নি ('+x.status+')')})
   .catch(function(){st('📁 Drive-এ পৌঁছানো যাচ্ছে না')})}});
  tc.requestAccessToken({prompt:silent?'none':(localStorage.getItem('dh_drive_connected')?'':'consent')})}catch(e){st('📁 Google লগইন সমস্যা')}}
@@ -4530,7 +4521,7 @@ function driveUp(silent){function go(){try{var tc=google.accounts.oauth2.initTok
  sc.onerror=function(){st('📁 Google লোড হয়নি, নেট চালু করুন')};document.head.appendChild(sc)}}
 window.dhDriveBackup=function(){driveUp(false)};
 function driveWeekly(){var last=+localStorage.getItem('dh_last_drive_backup')||+localStorage.getItem('dh-drive-last')||0;if(last)localStorage.setItem('dh_last_drive_backup',last);
- if(Date.now()-last>7*864e5&&navigator.onLine&&localStorage.getItem('dh_drive_connected'))driveUp(true)}
+ if(Date.now()-last>7*864e5&&navigator.onLine){var e=document.getElementById('dh-sync-st');if(e)e.textContent='📁 সাপ্তাহিক Drive ব্যাকআপের সময় হয়েছে — সেটিংস থেকে Drive ব্যাকআপ বাটনে একবার চাপ দিন'}}
 function panel(){var old=document.getElementById('dh-panel2');if(old){old.remove();return}
 var d=collect(),tgt=num(localStorage.getItem('dhMonthlyTarget')),left=wdl(),need=Math.max(0,tgt-d.act),per=left?need/left:0,proj=d.act/new Date().getDate()*30;
 function rows(m){return Object.keys(m).map(function(k){var sh=d.act?m[k]/d.act:0;return '<tr><td>'+k+'</td><td>'+tk(m[k])+'</td><td>'+tk(tgt*sh)+'</td><td>'+tk(per*sh)+'</td></tr>'}).join('')||'<tr><td colspan=4>তথ্য নেই</td></tr>'}
@@ -4567,18 +4558,35 @@ if(d&&Date.parse(d)&&Date.parse(d)<Date.now()&&!document.getElementById('dh-lock
 l.style.cssText='position:fixed;inset:0;z-index:9999999;background:#0b1026;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:20px;font-weight:800';
 l.textContent='🔒 পেমেন্ট ভেরিফিকেশনের মেয়াদ শেষ। রিনিউ করে আবার চালু করুন।';document.body.appendChild(l)}})}
 function guard(){document.querySelectorAll('button,div,a').forEach(function(e){var x=(e.textContent||'').trim();if(x.length<40&&/\uD83C\uDFA4/.test(x))e.remove()})}
-setTimeout(function(){slide();addBar();lock();guard();dhSyncNow();driveWeekly()},2500);
-setInterval(function(){slide();addBar();guard()},8000);
+setTimeout(function(){slide();addBar();lock();guard();dhSyncNow();driveWeekly()},300);
+setInterval(function(){slide();addBar();guard()},1000);
 setInterval(dhSyncNow,60000);setInterval(driveWeekly,3600000);window.addEventListener('online',function(){driveWeekly();dhSyncNow()});
 var lastPack=pack();setInterval(function(){var p=pack();if(p!==lastPack){lastPack=p;dhSyncNow()}},5000);
 window.addEventListener('online',function(){dhSyncNow();driveWeekly()});
-})();</script><script>/* DH-HEADLINE-DRIVE-FIX */
-(function(){var iv=setInterval(function(){var hl=document.getElementById('dh-headline');if(!hl)return;
- if(document.getElementById('__splash')){hl.style.display='none';document.body.style.paddingTop='0px';}
- else{hl.style.display='';document.body.style.paddingTop='30px';clearInterval(iv);}},500);
-setTimeout(function(){try{var last=+localStorage.getItem('dh_last_drive_backup')||0;
- if(Date.now()-last>7*864e5&&!localStorage.getItem('dh_drive_connected')){
-  var e=document.getElementById('dh-sync-st');if(e)e.textContent='📁 সাপ্তাহিক Drive ব্যাকআপের সময় হয়েছে — সেটিংস থেকে একবার Drive ব্যাকআপ বাটনে চাপ দিন, তারপর প্রতি ৭ দিনে নিজে নিজে হবে';}}catch(e){}},6000);
+})();</script><script>/* DH-RESTORE-PLACE */
+(function(){
+var st=document.createElement('style');st.textContent='#__restoreBtn{display:none!important}';document.head.appendChild(st);
+window.dhRestoreBackup=function(){if(confirm('ব্যাকআপ থেকে আগের খাতা ফেরাবেন?')){if(window.__restoreFromIDB)window.__restoreFromIDB().catch(function(){alert('ব্যাকআপ পাওয়া যায়নি।')});}};
+function homeBtn(){try{
+ if(document.getElementById('dh-home-restore'))return;
+ var root=document.getElementById('root');if(!root||document.getElementById('__splash'))return;
+ if(root.textContent.indexOf('ডিলার অ্যাপস')<0)return;
+ var wrap=root.querySelector('div');if(!wrap)return;
+ var b=document.createElement('button');b.id='dh-home-restore';b.textContent='↩ ব্যাকআপ ফেরান';
+ b.style.cssText='display:block;width:calc(100% - 24px);margin:10px auto 0;padding:12px;border-radius:14px;background:#0f172a;color:#fff;font-size:16px;font-weight:800;border:1px solid #475569';
+ b.onclick=window.dhRestoreBackup;wrap.insertBefore(b,wrap.firstChild);
+}catch(e){}}
+function settingsBtn(){try{
+ var p=document.getElementById('dh-panel2');if(!p||document.getElementById('dh-set-restore'))return;
+ var b=document.createElement('button');b.id='dh-set-restore';b.textContent='↩ ব্যাকআপ ফেরান';
+ b.style.cssText='display:block;width:100%;padding:16px;margin:8px 0;border:0;border-radius:12px;background:#7c3aed;color:#fff;font-size:18px;font-weight:800';
+ b.onclick=window.dhRestoreBackup;
+ var drive=p.querySelector('button[onclick="dhDriveBackup()"]');
+ if(drive&&drive.parentNode)drive.parentNode.insertBefore(b,drive.nextSibling);else p.appendChild(b);
+}catch(e){}}
+function tick(){homeBtn();settingsBtn();var f=document.getElementById('__restoreBtn');if(f)f.remove();}
+tick();setInterval(tick,400);
+try{new MutationObserver(tick).observe(document.body,{childList:true,subtree:true})}catch(e){}
 })();
 </script><script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script></body>
 </html>
