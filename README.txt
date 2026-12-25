@@ -1,9 +1,13 @@
-ডিলার সহায়ক — GitHub জিপ
-সব ফাইল একসাথে GitHub repo-র root-এ আপলোড করুন: index.html, manifest.json, sw.js, icon-192.png, icon-512.png
-আগের পুরোনো ফাইল থাকলে Replace করুন।
+ডিলার সহায়ক হিসাব অ্যাপস — GitHub ফাইল
+====================================
 
-বাকি ২টা কাজ অ্যাকাউন্ট থেকে একবার করতে হবে (কোডে করা যায় না):
-1) Firebase 404: console.firebase.google.com > dealer-sohayok > Firestore Database > Create database > Production mode > Enable. তারপর Rules-এ লগইন করা ব্যবহারকারীর অনুমতি দিন।
-   Authentication > Sign-in method > Anonymous > Enable (কোড anonymous token ব্যবহার করে)।
-2) Drive সাদা পেজ: Google Cloud Console > APIs & Services > Credentials > OAuth client > Authorized JavaScript origins-এ আপনার GitHub ঠিকানা যোগ করুন, যেমন https://USERNAME.github.io
-   OAuth consent screen-এ নিজের Gmail Test user হিসেবে যোগ করুন।
+এই ZIP-এর ভিতরের সব ফাইল GitHub রিপোজিটরিতে তুলুন:
+1. index.html      — মূল অ্যাপস (অরিজিনাল প্রিভিউ, ইন্সটল অপশন ছাড়া, রিস্টোর বাটনসহ)
+2. manifest.json   — অ্যাপসের নাম ও আইকনের তথ্য
+3. sw.js           — সার্ভিস ওয়ার্কার
+4. icon-192.png    — ছোট আইকন
+5. icon-512.png    — বড় আইকন
+6. README.txt      — এই ফাইল
+7. VERSION-V10.txt — ভার্সন নম্বর
+
+GitHub-এ তোলার পর Settings > Pages থেকে Pages চালু করুন।
