@@ -4524,7 +4524,7 @@ if(dm&&dm!==my){st('☁️ SR: ডিলারের ডাটা নামছ�
 }else st('☁️ সাইন ইন করলে ডিলার-SR অটো কানেকশন হবে')};
 function driveUp(silent){function go(){try{var tc=google.accounts.oauth2.initTokenClient({client_id:CID,
  scope:'https://www.googleapis.com/auth/drive.file',
- error_callback:function(){st(silent?'📁 সাপ্তাহিক অটো বেকআপের জন্য সেটিংস থেকে একবার Drive কানেক্ট করুন, তারপর প্রতি ৭ দিনে অটো হবে':'📁 Drive অনুমতি পাওয়া যায়নি')},callback:function(r){if(!r.access_token){st(silent?'📁 সাপ্তাহিক অটো বেকআপের জন্য সেটিংস থেকে একবার Drive কানেক্ট করুন':'📁 Drive অনুমতি পাওয়া যায়নি');return}
+ error_callback:function(){st(silent?'📁 সাপ্তাহিক অটো বেকআপের জন্য সেটিংস থেকে একবার Drive কানেক্ট করুন, তারপর প্রতি ৭ দিনে অটো হবে':'📁 Drive অনুমতি পাওয়া যায়নি')},callback:function(r){if(r.access_token)localStorage.setItem('dh_drive_connected','1');if(!r.access_token){st(silent?'📁 সাপ্তাহিক অটো বেকআপের জন্য সেটিংস থেকে একবার Drive কানেক্ট করুন':'📁 Drive অনুমতি পাওয়া যায়নি');return}
   st('📁 Drive-এ ব্যাকআপ উঠছে...');
   var all={};for(var i=0;i<localStorage.length;i++)all[localStorage.key(i)]=localStorage.getItem(localStorage.key(i));
   var name='DealerSohayok-backup-'+new Date().toISOString().slice(0,10)+'.json';
@@ -4542,7 +4542,7 @@ function driveUp(silent){function go(){try{var tc=google.accounts.oauth2.initTok
  sc.onerror=function(){st('📁 Google লোড হয়নি, নেট চালু করুন')};document.head.appendChild(sc)}}
 window.dhDriveBackup=function(){driveUp(false)};
 function driveWeekly(){var last=+localStorage.getItem('dh_last_drive_backup')||+localStorage.getItem('dh-drive-last')||0;if(last)localStorage.setItem('dh_last_drive_backup',last);
- if(Date.now()-last>7*864e5&&navigator.onLine)driveUp(true)}
+ if(Date.now()-last>7*864e5&&navigator.onLine&&localStorage.getItem('dh_drive_connected'))driveUp(true)}
 function panel(){var old=document.getElementById('dh-panel2');if(old){old.remove();return}
 var d=collect(),tgt=num(localStorage.getItem('dhMonthlyTarget')),left=wdl(),need=Math.max(0,tgt-d.act),per=left?need/left:0,proj=d.act/new Date().getDate()*30;
 function rows(m){return Object.keys(m).map(function(k){var sh=d.act?m[k]/d.act:0;return '<tr><td>'+k+'</td><td>'+tk(m[k])+'</td><td>'+tk(tgt*sh)+'</td><td>'+tk(per*sh)+'</td></tr>'}).join('')||'<tr><td colspan=4>তথ্য নেই</td></tr>'}
